@@ -1,30 +1,14 @@
-"use client"; // 👈 Next.jsでボタンやクリックの動きを使うための呪文
+"use client";
 
 import { useState } from "react";
-
-// 👈 猫の画像データの「型」を定義（TypeScriptの安全ネット！）
-interface CatImage {
-  id: string;
-  url: string;
-  width: number;
-  height: number;
-}
+import { fetchImage } from "./fetch-image"; // 👈 さっき作ったファイルをインポート！
 
 export default function Home() {
-  // 👈 画像のURLを記憶しておくスペース（初期値は空っぽ）
   const [imageUrl, setImageUrl] = useState("");
 
-  // 👈 世界の猫画像サーバー（API）からデータを1枚取ってくる関数
-  const fetchCatImage = async (): Promise<CatImage> => {
-    const res = await fetch("https://api.thecatapi.com/v1/images/search");
-    const images = await res.json();
-    return images[0];
-  };
-
-  // 👈 ボタンがクリックされた時に動く処理
   const handleClick = async () => {
-    const image = await fetchCatImage();
-    setImageUrl(image.url); // 取ってきた猫画像のURLを記憶スペースに保存！
+    const image = await fetchImage(); // 👈 分割した関数を呼び出す！
+    setImageUrl(image.url);
   };
 
   return (
@@ -36,7 +20,6 @@ export default function Home() {
       >
         きょうの猫さんを連れてくる
       </button>
-      {/* 👈 画像URLがある時だけ、画面に写真を表示する */}
       {imageUrl && <img src={imageUrl} alt="ねこ" style={{ width: "500px", height: "auto", borderRadius: "10px" }} />}
     </div>
   );
